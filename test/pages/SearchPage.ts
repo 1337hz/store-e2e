@@ -1,5 +1,6 @@
-import { Locator, Page } from "@playwright/test";
-import { BasePage } from "./BasePage";
+import { Locator, Page } from '@playwright/test';
+import { BasePage } from './BasePage';
+import { ProductGrid } from '../components/ProductGrid';
 
 export type PriceRange = {
     from?: number;
@@ -26,10 +27,9 @@ export class SearchPage extends BasePage {
 
     readonly submit: Locator;
 
-    readonly productItems: Locator;
-    readonly productPrices: Locator;
+    readonly grid: ProductGrid;
 
-    readonly noResultsMessage: Locator;
+    readonly noResultsText: Locator;
 
     constructor(page: Page) {
         super(page, '/search');
@@ -45,17 +45,17 @@ export class SearchPage extends BasePage {
 
         this.submit = page.locator('.search-button[type="submit"]');
 
-        this.productItems = page.locator('.product-grid .item-box');
-        this.productPrices = page.locator('.product-grid .item-box .prices');
+        this.grid = new ProductGrid(page, page.locator('.product-grid .item-box'));
 
-        this.noResultsMessage = page.locator('.search-results');
+        // precise message element:
+        this.noResultsText = page.locator('.search-results strong.result');
     }
 
     async search(opts: SearchOptions) {
         await this.keyword.fill(opts.keyword);
 
         const needsAdvanced =
-            opts.advanced ||
+            opts.advanced === true ||
             opts.categoryLabel !== undefined ||
             opts.includeSubcategories !== undefined ||
             opts.price !== undefined;
@@ -69,24 +69,21 @@ export class SearchPage extends BasePage {
         }
 
         if (opts.includeSubcategories !== undefined) {
-            await this.toggle(this.includeSubcategories, opts.includeSubcategories);
+            await this.setCheckbox(this.includeSubcategories, opts.includeSubcategories);
         }
 
         if (opts.price) {
             const { from, to } = opts.price;
 
-            if (from !== undefined) {
-                await this.priceFrom.fill(from.toFixed(2));
-            }
-            if (to !== undefined) {
-                await this.priceTo.fill(to.toFixed(2));
-            }
+            if (from !== undefined) await this.priceFrom.fill(from.toFixed(2));
+            if (to !== undefined) await this.priceTo.fill(to.toFixed(2));
         }
 
         await this.submit.click();
     }
 
-    private async toggle(locator: Locator, value: boolean) {
-        value ? await locator.check() : await locator.uncheck();
+    private async setCheckbox(locator: Locator, value: boolean) {
+        if (value) await locator.check();
+        else await locator.uncheck();
     }
 }
