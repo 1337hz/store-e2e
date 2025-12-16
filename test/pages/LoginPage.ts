@@ -9,23 +9,13 @@ export class LoginPage extends BasePage {
     readonly rememberMe: Locator;
     readonly submit: Locator;
 
-    // header indicators (logged-in vs logged-out)
-    readonly headerLogin: Locator;
-    readonly headerLogout: Locator;
-    readonly headerAccount: Locator;
-
     constructor(page: Page) {
         super(page, '/login');
 
-        // Form (DOM has #Email, #Password, #RememberMe, and input.login-button[type=submit])
         this.email = page.locator('#Email');
         this.password = page.locator('#Password');
         this.rememberMe = page.locator('#RememberMe');
         this.submit = page.locator('input.button-1.login-button[type="submit"]');
-
-        this.headerLogin = page.locator('.header-links a.ico-login');
-        this.headerLogout = page.locator('.header-links a.ico-logout');
-        this.headerAccount = page.locator('.header-links a.account');
     }
 
     async login(creds: Credentials, opts?: { rememberMe?: boolean }) {

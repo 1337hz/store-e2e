@@ -8,8 +8,8 @@ test.describe('Login / Session', () => {
         await app.login.open();
         await app.login.login(creds);
 
-        await expect(app.login.headerLogout).toBeVisible();
-        await expect(app.login.headerAccount).toContainText(creds.email);
+        await expect(app.header.accountLink).toBeVisible();
+        await expect(app.header.accountLink).toContainText(creds.email);
     });
 
     test.describe('when logged in', () => {
@@ -19,7 +19,7 @@ test.describe('Login / Session', () => {
             await app.login.open();
             await app.login.login(creds);
 
-            await expect(app.login.headerLogout).toBeVisible();
+            await expect(app.header.logoutLink).toBeVisible();
         });
 
         test('can stay logged in after page reload', async ({ app }) => {
@@ -27,15 +27,16 @@ test.describe('Login / Session', () => {
 
             await app.page.reload();
 
-            await expect(app.login.headerLogout).toBeVisible();
-            await expect(app.login.headerAccount).toContainText(creds.email);
+
+            await expect(app.header.accountLink).toBeVisible();
+            await expect(app.header.accountLink).toContainText(creds.email);
         });
 
         test('can log out', async ({ app }) => {
-            await app.login.headerLogout.click();
+            await app.header.logout();
 
-            await expect(app.login.headerLogin).toBeVisible();
-            await expect(app.login.headerLogout).toHaveCount(0);
+            await expect(app.header.loginLink).toBeVisible();
+            await expect(app.header.loginLink).toHaveCount(0);
         });
     });
 });
