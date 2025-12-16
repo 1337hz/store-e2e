@@ -36,7 +36,7 @@ test.describe('Login / Session', () => {
             await app.header.logout();
 
             await expect(app.header.loginLink).toBeVisible();
-            await expect(app.header.loginLink).toHaveCount(0);
+            await expect(app.header.logoutLink).toHaveCount(0);
         });
     });
 });
