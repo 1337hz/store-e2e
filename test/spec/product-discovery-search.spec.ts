@@ -5,7 +5,7 @@ test.describe('Product Discovery — Path A (Search + Filter)', () => {
         await app.search.open();
 
         await app.search.search({
-            keyword: 'cam',
+            keyword: 'phone',
             categoryLabel: 'Electronics',
             includeSubcategories: true,
             price: { from: 10 },
