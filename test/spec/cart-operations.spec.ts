@@ -1,7 +1,7 @@
 import { test, expect } from '../helpers/fixture';
 
 test.describe('Cart operations', () => {
-    let expectedName, expectedPrice, cartItem;
+    let expectedName, expectedPrice;
     test.beforeEach(async ({ app }) => {
         await app.main.open();
         await app.topMenu.navigate('electronics', 'cell-phones');
@@ -16,8 +16,6 @@ test.describe('Cart operations', () => {
 
         await app.header.cartLink.click();
         await expect(app.cart.root).toBeVisible();
-
-        cartItem = app.cart.getItemByIndex(0);
     });
 
     test.afterEach(async ({ app }) => {
@@ -26,6 +24,8 @@ test.describe('Cart operations', () => {
     });
 
     test('can add to cart', async ({ app }) => {
+        const cartItem = app.cart.getItemByIndex(0);
+
         await expect(cartItem.nameLink).toHaveText(expectedName);
 
         const unit = await cartItem.unitPriceValue();
@@ -37,6 +37,8 @@ test.describe('Cart operations', () => {
         expect(await app.cart.subTotalValue()).toBe(unit);
     });
     test('can change quantity of item', async ({ app }) => {
+        const cartItem = app.cart.getItemByIndex(0);
+
         expect(await cartItem.quantity()).toBe(1);
 
         const expectedQuantity = 2;
@@ -44,10 +46,11 @@ test.describe('Cart operations', () => {
 
         await app.cart.update();
 
-        expect(await cartItem.quantity()).toBe(expectedQuantity);
+        const updatedCartItem = app.cart.getItemByIndex(0);
+        expect(await updatedCartItem.quantity()).toBe(expectedQuantity);
 
-        const unit = await cartItem.unitPriceValue();
-        const subtotal = await cartItem.subtotalValue();
+        const unit = await updatedCartItem.unitPriceValue();
+        const subtotal = await updatedCartItem.subtotalValue();
         expect(subtotal).toBe(unit * expectedQuantity);
 
         expect(await app.cart.subTotalValue()).toBe(unit * expectedQuantity);
