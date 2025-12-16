@@ -1,6 +1,7 @@
 import { expect, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { Gender, RegisterData } from '../types/registration';
+import { RegistrationResultPage } from './RegistrationResultPage';
 
 
 export class RegistrationPage extends BasePage {
@@ -58,6 +59,10 @@ export class RegistrationPage extends BasePage {
     async register(data: RegisterData) {
         await this.fillForm(data);
         await this.submit();
+
+        const result = new RegistrationResultPage(this.page);
+        await result.resultMessage.waitFor();
+        return result;
     }
 
     private async selectGender(gender: Gender) {
