@@ -1,7 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
-
-export type Credentials = { email: string; password: string };
+import { Credentials } from '../types/registration'
 
 export class LoginPage extends BasePage {
     readonly email: Locator;

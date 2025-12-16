@@ -1,7 +1,5 @@
-export type Credentials = {
-    email: string;
-    password: string;
-};
+import { Credentials } from "../types/registration";
+
 
 function requiredEnv(name: string): string | undefined {
     return process.env[name]?.trim() || undefined;

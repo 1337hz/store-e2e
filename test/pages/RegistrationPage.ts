@@ -1,4 +1,4 @@
-import { expect, Locator } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { Gender, RegisterData } from '../types/registration';
 
@@ -18,7 +18,7 @@ export class RegistrationPage extends BasePage {
 
     readonly confirmPasswordError: Locator;
 
-    constructor(page: any) {
+    constructor(page: Page) {
         super(page, '/register');
 
         this.genderMale = page.locator('#gender-male');
