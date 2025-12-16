@@ -8,6 +8,7 @@ import { TopMenu } from '../components/TopMenu';
 import { MainPage } from './MainPage';
 import { ProductCategoryPage } from './ProductCategoryPage';
 import { ProductPage } from './ProductPage';
+import { CartPage } from './CartPage';
 
 export class App {
     readonly page: Page;
@@ -20,6 +21,7 @@ export class App {
     readonly topMenu: TopMenu;
     readonly category: ProductCategoryPage;
     readonly product: ProductPage;
+    readonly cart: CartPage;
 
 
     constructor(page: Page) {
@@ -33,5 +35,6 @@ export class App {
         this.topMenu = new TopMenu(page);
         this.category = new ProductCategoryPage(page);
         this.product = new ProductPage(page);
+        this.cart = new CartPage(page);
     }
 }

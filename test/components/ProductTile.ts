@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { parseMoney } from '../helpers/money';
 
 export class ProductTile {
     private readonly page: Page;
@@ -22,10 +23,7 @@ export class ProductTile {
     }
 
     async price(): Promise<number> {
-        const t = (await this.priceText.innerText()).trim().replace(',', '.');
-        const m = t.match(/(\d+(\.\d+)?)/);
-        if (!m) throw new Error(`Bad price text: "${t}"`);
-        return Number(m[1]);
+        return parseMoney(await this.priceText.innerText());
     }
 
     async open() {
