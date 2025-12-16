@@ -36,9 +36,15 @@ export class ProductPage extends BasePage {
     }
 
     async addToCart() {
-        await this.addToCartButton.click();
 
-        // AJAX confirmation
-        await expect(this.barNotification).toContainText('The product has been added');
+        const predicate = (r) =>
+            r.request().method() === 'POST' &&
+            r.url().includes('/addproducttocart/') &&
+            r.status() === 200;
+
+        await Promise.all([
+            this.page.waitForResponse(predicate),
+            this.addToCartButton.click(),
+        ]);
     }
 }

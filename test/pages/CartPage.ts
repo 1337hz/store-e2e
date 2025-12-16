@@ -56,12 +56,24 @@ export class CartPage extends BasePage {
     }
 
     async applyCoupon(coupon: string): Promise<void> {
-        this.couponInput.fill(coupon);
-        this.applyCouponButton.click();
+        await this.couponInput.fill(coupon);
+        await this.applyCouponButton.click();
     }
 
     async subTotalValue(): Promise<number> {
         return parseMoney(await this.subTotal.innerText());
+    }
+
+    async updateCart() {
+        const predicate = (r) =>
+            r.request().method() === 'POST' &&
+            r.url().endsWith('/cart') &&
+            r.status() === 200;
+
+        await Promise.all([
+            this.page.waitForResponse(predicate),
+            this.updateCartButton.click(),
+        ]);
     }
 
 }

@@ -18,18 +18,24 @@ export class TopMenu {
         return this.root.locator(`a[href="/${subcategory}"]`).first();
     }
 
-    async navigate<C extends CategorySlug>(
-        category: C,
-        subcategory?: SubcategorySlug<C>
-    ) {
+    async navigate<C extends CategorySlug>(category: C, subcategory?: SubcategorySlug<C>) {
         const categoryEl = this.categoryLink(category);
 
+        const predicate = (url: URL) => url.pathname === `/${subcategory ?? category}`; // or startsWith
+
         if (!subcategory) {
-            await categoryEl.click();
+            await Promise.all([
+                this.page.waitForURL(predicate, { waitUntil: 'domcontentloaded' }),
+                categoryEl.click(),
+            ]);
             return;
         }
 
         await categoryEl.hover();
-        await this.subcategoryLink(subcategory).click();
+
+        await Promise.all([
+            this.page.waitForURL(predicate, { waitUntil: 'domcontentloaded' }),
+            this.subcategoryLink(subcategory).click(),
+        ]);
     }
 }

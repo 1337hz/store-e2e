@@ -18,6 +18,9 @@ export class Header {
     }
 
     async logout() {
-        await this.logoutLink.click();
+        await Promise.all([
+            this.page.waitForURL((url) => url.pathname === '/'),
+            this.logoutLink.click(),
+        ]);
     }
 }

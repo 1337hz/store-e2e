@@ -27,7 +27,6 @@ test.describe('Login / Session', () => {
 
             await app.page.reload();
 
-
             await expect(app.header.accountLink).toBeVisible();
             await expect(app.header.accountLink).toContainText(creds.email);
         });

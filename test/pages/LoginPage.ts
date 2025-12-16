@@ -26,6 +26,16 @@ export class LoginPage extends BasePage {
             await this.rememberMe.check();
         }
 
-        await this.submit.click();
+
+        const predicate = (r) =>
+            r.request().method() === 'POST' &&
+            r.url().endsWith('/login') &&
+            r.status() === 302;
+
+        await Promise.all([
+            this.submit.click(),
+            this.page.waitForResponse(predicate)
+        ])
+
     }
 }

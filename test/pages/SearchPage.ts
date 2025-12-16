@@ -47,7 +47,6 @@ export class SearchPage extends BasePage {
 
         this.grid = new ProductGrid(page, page.locator('.product-grid .item-box'));
 
-        // precise message element:
         this.noResultsText = page.locator('.search-results strong.result');
     }
 
@@ -79,7 +78,17 @@ export class SearchPage extends BasePage {
             if (to !== undefined) await this.priceTo.fill(to.toFixed(2));
         }
 
-        await this.submit.click();
+
+        const predicate = (r) =>
+            r.request().method() === 'GET' &&
+            r.request().resourceType() === 'document' &&
+            r.url().includes('/search') &&
+            r.status() === 200;
+
+        await Promise.all([
+            this.page.waitForResponse(predicate),
+            this.submit.click(),
+        ]);
     }
 
     private async setCheckbox(locator: Locator, value: boolean) {

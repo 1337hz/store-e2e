@@ -49,13 +49,13 @@ export class RegistrationPage extends BasePage {
         );
     }
 
-    async submit() {
-        await this.registerButton.click();
-    }
-
     async register(data: RegisterData) {
         await this.fillForm(data);
-        await this.submit();
+
+        await Promise.all([
+            this.page.waitForURL(/\/registerresult\/\d+$/),
+            this.registerButton.click(),
+        ]);
     }
 
     private async selectGender(gender: Gender) {

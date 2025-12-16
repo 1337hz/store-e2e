@@ -18,10 +18,12 @@ test.describe("User Registration", () => {
     });
 
     test('cannot register a new user with incorrect password confirmation', async ({ app }) => {
-        await app.registration.register({
+        await app.registration.fillForm({
             ...account,
             confirmPassword: 'wrong',
         });
+
+        await app.registration.registerButton.click();
 
         await expect(app.registration.confirmPasswordError)
             .toContainText('The password and confirmation password do not match.');

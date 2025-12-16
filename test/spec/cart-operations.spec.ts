@@ -12,6 +12,8 @@ test.describe('Cart operations', () => {
         expectedPrice = await app.product.priceValue();
 
         await app.product.addToCart();
+        expect(app.product.barNotification).toContainClass("success");
+
         await app.header.cartLink.click();
         await expect(app.cart.root).toBeVisible();
 
@@ -39,7 +41,7 @@ test.describe('Cart operations', () => {
         const expectedQuantity = 2;
         await cartItem.setQuantity(expectedQuantity);
 
-        await app.cart.updateCartButton.click();
+        await app.cart.updateCart();
 
         expect(await cartItem.quantity()).toBe(expectedQuantity);
 
