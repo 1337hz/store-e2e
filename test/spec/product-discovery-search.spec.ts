@@ -16,7 +16,7 @@ test.describe('Product Discovery — Path A (Search + Filter)', () => {
 
         // all results match applied price filter (sample first N to keep it fast)
         for (let i = 0; i < Math.min(count, 10); i++) {
-            const price = await app.search.grid.tile(i).price();
+            const price = await app.search.grid.tile(i).priceValue();
             expect(price).toBeGreaterThanOrEqual(10);
         }
     });
