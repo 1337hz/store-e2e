@@ -1,5 +1,4 @@
 import { test, expect } from '../helpers/fixture';
-import { App } from '../pages/App';
 import { buildNewAccount } from '../helpers/accountFactory';
 
 test('can register a new user', async ({ app }) => {
@@ -8,10 +7,9 @@ test('can register a new user', async ({ app }) => {
     await app.registration.open();
     await app.registration.register(account);
 
+    await expect(app.page).toHaveURL(/\/registerresult\/\d+$/);
+
     await expect(app.registrationResult.resultMessage).toContainText("Your registration completed");
-
-    await expect(app.page).toHaveURL('**/registerresult/**');
-
 });
 
 test('cannot register a new user with incorrect password confirmation', async ({ app }) => {

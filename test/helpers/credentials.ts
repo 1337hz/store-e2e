@@ -19,7 +19,7 @@ export function getUserCredentials(): Credentials {
     if (allowDemo) {
         // known demo-only account (if your app provides one)
         return {
-            email: 'demo.user@example.com',
+            email: 'qa_1765750483841_28602@example.com',
             password: 'Secret1!',
         };
     }

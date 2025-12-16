@@ -1,12 +1,9 @@
 import { expect, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { Gender, RegisterData } from '../types/registration';
-import { RegistrationResultPage } from './RegistrationResultPage';
 
 
 export class RegistrationPage extends BasePage {
-    protected readonly path = '/register';
-
     readonly genderMale: Locator;
     readonly genderFemale: Locator;
 
@@ -22,7 +19,7 @@ export class RegistrationPage extends BasePage {
     readonly confirmPasswordError: Locator;
 
     constructor(page: any) {
-        super(page);
+        super(page, '/register');
 
         this.genderMale = page.locator('#gender-male');
         this.genderFemale = page.locator('#gender-female');
@@ -59,10 +56,6 @@ export class RegistrationPage extends BasePage {
     async register(data: RegisterData) {
         await this.fillForm(data);
         await this.submit();
-
-        const result = new RegistrationResultPage(this.page);
-        await result.resultMessage.waitFor();
-        return result;
     }
 
     private async selectGender(gender: Gender) {
