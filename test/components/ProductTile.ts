@@ -20,7 +20,7 @@ export class ProductTile {
         return this.root.locator('.prices');
     }
 
-    async price(): Promise<number> {
+    async priceValue(): Promise<number> {
         return parseMoney(await this.priceText.innerText());
     }
 

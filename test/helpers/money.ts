@@ -4,3 +4,8 @@ export function parseMoney(text: string): number {
     if (!m) throw new Error(`Bad money text: "${text}"`);
     return Number(m[1]);
 }
+
+
+export function formatMoney(value: number): string {
+    return value.toFixed(2);
+}

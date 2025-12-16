@@ -1,6 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { ProductGrid } from '../components/ProductGrid';
+import { formatMoney } from '../helpers/money';
 
 export type PriceRange = {
     from?: number;
@@ -74,8 +75,8 @@ export class SearchPage extends BasePage {
         if (opts.price) {
             const { from, to } = opts.price;
 
-            if (from !== undefined) await this.priceFromInput.fill(from.toFixed(2));
-            if (to !== undefined) await this.priceToInput.fill(to.toFixed(2));
+            if (from !== undefined) await this.priceFromInput.fill(formatMoney(from));
+            if (to !== undefined) await this.priceToInput.fill(formatMoney(to));
         }
 
 
