@@ -5,7 +5,7 @@ export function buildNewAccount(overrides: Partial<NewAccount> = {}): NewAccount
     const rnd = Math.floor(Math.random() * 1_000_000);
 
     return {
-        gender: Gender.M,
+        gender: Gender.Male,
         firstName: 'Test',
         lastName: `User${stamp}`,
         email: `qa_${stamp}_${rnd}@example.com`,
