@@ -11,7 +11,7 @@ test.describe('Product Discovery — Path A (Search + Filter)', () => {
             price: { from: 10 },
         });
 
-        const count = await app.search.grid.count();
+        const count = await app.search.grid.items.count();
         expect(count).toBeGreaterThan(0);
 
         // all results match applied price filter (sample first N to keep it fast)

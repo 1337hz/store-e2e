@@ -8,7 +8,7 @@ test.describe('Product Discovery — Path B (Browse / Category / Featured)', () 
         await app.topMenu.navigate('electronics', 'cell-phones');
         await expect(app.page).toHaveURL(/\/cell-phones$/);
 
-        const count = await app.category.grid.count();
+        const count = await app.category.grid.items.count();
         expect(count).toBeGreaterThan(0);
 
         const firstProduct = app.category.grid.first();

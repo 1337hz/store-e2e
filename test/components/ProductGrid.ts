@@ -3,15 +3,11 @@ import { ProductTile } from "./ProductTile";
 
 export class ProductGrid {
     private readonly page: Page;
-    private readonly items: Locator;
+    readonly items: Locator;
 
     constructor(page: Page, items: Locator) {
         this.page = page;
         this.items = items;
-    }
-
-    async count() {
-        return this.items.count();
     }
 
     tile(index: number) {

@@ -74,23 +74,21 @@ export class SearchPage extends BasePage {
 
         if (opts.price) {
             const { from, to } = opts.price;
-
             if (from !== undefined) await this.priceFromInput.fill(formatMoney(from));
             if (to !== undefined) await this.priceToInput.fill(formatMoney(to));
         }
 
-
-        const predicate = (r) =>
-            r.request().method() === 'GET' &&
-            r.request().resourceType() === 'document' &&
-            r.url().includes('/search') &&
-            r.status() === 200;
-
         await Promise.all([
-            this.page.waitForResponse(predicate),
+            this.page.waitForURL(/\/search(\?|$)/, { waitUntil: 'domcontentloaded' }),
             this.submitButton.click(),
         ]);
+
+        await Promise.race([
+            this.grid.items.first().waitFor({ state: 'visible', timeout: 10_000 }),
+            this.noResultsText.waitFor({ state: 'visible', timeout: 10_000 }),
+        ]);
     }
+
 
     private async setCheckbox(locator: Locator, value: boolean) {
         if (value) await locator.check();
