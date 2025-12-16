@@ -2,7 +2,10 @@
   "name": "store-e2e-tests",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "e2e:ui": "npx playwright test --ui",
+    "e2e": "npx playwright test"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
