@@ -20,13 +20,8 @@ test.describe('Product Discovery — Path B (Browse / Category / Featured)', () 
 
         await firstProduct.open();
 
-        await expect(app.product.title).toBeVisible();
-
-        // stronger: we opened the right product
-        await expect(app.product.title).toHaveText(expectedValues.productName);
-
-
+        await expect(app.product.titleHeader).toBeVisible();
+        await expect(app.product.titleHeader).toHaveText(expectedValues.productName);
         await expect(app.page).toHaveURL(expectedValues.productURL);
-
     });
 });

@@ -1,5 +1,4 @@
 import { Locator, Page } from '@playwright/test';
-import { expect } from '../helpers/fixture'
 import { BasePage } from './BasePage';
 import { CartItem } from '../components/CartItem';
 import { parseMoney } from '../helpers/money';
@@ -7,13 +6,13 @@ import { parseMoney } from '../helpers/money';
 export class CartPage extends BasePage {
     readonly root: Locator;
 
-    private readonly rows: Locator;
+    readonly rows: Locator;
 
     readonly updateCartButton: Locator;
     readonly couponInput: Locator;
     readonly applyCouponButton: Locator;
     readonly couponMessage: Locator;
-    readonly subTotal: Locator;
+    readonly subTotalField: Locator;
 
     constructor(page: Page) {
         super(page, '/cart');
@@ -26,7 +25,7 @@ export class CartPage extends BasePage {
         this.couponInput = page.locator('input.discount-coupon-code');
         this.applyCouponButton = page.locator('input[name="applydiscountcouponcode"]');
         this.couponMessage = page.locator('.coupon-box .message');
-        this.subTotal = page.locator('.cart-total tr:has-text("Sub-Total") .product-price');
+        this.subTotalField = page.locator('.cart-total tr:has-text("Sub-Total") .product-price');
     }
 
     async itemsCount(): Promise<number> {
@@ -51,8 +50,6 @@ export class CartPage extends BasePage {
 
         await this.updateCartButton.click();
 
-
-        await expect(this.rows).toHaveCount(0);
     }
 
     async applyCoupon(coupon: string): Promise<void> {
@@ -61,10 +58,10 @@ export class CartPage extends BasePage {
     }
 
     async subTotalValue(): Promise<number> {
-        return parseMoney(await this.subTotal.innerText());
+        return parseMoney(await this.subTotalField.innerText());
     }
 
-    async updateCart() {
+    async update() {
         const predicate = (r) =>
             r.request().method() === 'POST' &&
             r.url().endsWith('/cart') &&

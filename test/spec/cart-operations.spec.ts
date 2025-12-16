@@ -22,6 +22,7 @@ test.describe('Cart operations', () => {
 
     test.afterEach(async ({ app }) => {
         await app.cart.clear();
+        await expect(app.cart.rows).toHaveCount(0);
     });
 
     test('can add to cart', async ({ app }) => {
@@ -41,7 +42,7 @@ test.describe('Cart operations', () => {
         const expectedQuantity = 2;
         await cartItem.setQuantity(expectedQuantity);
 
-        await app.cart.updateCart();
+        await app.cart.update();
 
         expect(await cartItem.quantity()).toBe(expectedQuantity);
 

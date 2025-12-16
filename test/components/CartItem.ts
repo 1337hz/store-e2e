@@ -4,18 +4,18 @@ import { parseMoney } from '../helpers/money';
 export class CartItem {
     private readonly root: Locator;
     readonly nameLink: Locator
-    readonly unitPrice: Locator
+    readonly unitPriceField: Locator
     readonly quantityInput: Locator
-    readonly subtotal: Locator
+    readonly subtotalField: Locator
     readonly removeCheckbox: Locator
 
     constructor(root: Locator) {
         this.root = root
 
         this.nameLink = this.root.locator('a.product-name');
-        this.unitPrice = this.root.locator('.product-unit-price');
+        this.unitPriceField = this.root.locator('.product-unit-price');
         this.quantityInput = this.root.locator('input.qty-input');
-        this.subtotal = this.root.locator('.product-subtotal');
+        this.subtotalField = this.root.locator('.product-subtotal');
         this.removeCheckbox = this.root.locator('input[name="removefromcart"]');
     }
 
@@ -26,11 +26,11 @@ export class CartItem {
 
 
     async unitPriceValue(): Promise<number> {
-        return parseMoney(await this.unitPrice.innerText());
+        return parseMoney(await this.unitPriceField.innerText());
     }
 
     async subtotalValue(): Promise<number> {
-        return parseMoney(await this.subtotal.innerText());
+        return parseMoney(await this.subtotalField.innerText());
     }
 
     async quantity(): Promise<number> {

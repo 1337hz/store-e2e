@@ -28,6 +28,6 @@ test.describe("User Registration", () => {
         await expect(app.registration.confirmPasswordError)
             .toContainText('The password and confirmation password do not match.');
 
-        await expect(app.registration.firstName).toBeVisible();
+        await expect(app.registration.firstNameInput).toBeVisible();
     });
 })

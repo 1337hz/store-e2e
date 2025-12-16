@@ -2,11 +2,9 @@ import { Locator, Page } from '@playwright/test';
 import { parseMoney } from '../helpers/money';
 
 export class ProductTile {
-    private readonly page: Page;
     private readonly root: Locator;
 
     constructor(page: Page, root: Locator) {
-        this.page = page;
         this.root = root;
     }
 

@@ -16,16 +16,16 @@ export type SearchOptions = {
 };
 
 export class SearchPage extends BasePage {
-    readonly keyword: Locator;
-    readonly advanced: Locator;
+    readonly keywordInput: Locator;
+    readonly advancedCheckbox: Locator;
 
-    readonly includeSubcategories: Locator;
-    readonly category: Locator;
+    readonly includeSubcategoriesCheckbox: Locator;
+    readonly categoryDropdown: Locator;
 
-    readonly priceFrom: Locator;
-    readonly priceTo: Locator;
+    readonly priceFromInput: Locator;
+    readonly priceToInput: Locator;
 
-    readonly submit: Locator;
+    readonly submitButton: Locator;
 
     readonly grid: ProductGrid;
 
@@ -34,16 +34,16 @@ export class SearchPage extends BasePage {
     constructor(page: Page) {
         super(page, '/search');
 
-        this.keyword = page.locator('#Q');
-        this.advanced = page.locator('#As');
+        this.keywordInput = page.locator('#Q');
+        this.advancedCheckbox = page.locator('#As');
 
-        this.category = page.locator('#Cid');
-        this.includeSubcategories = page.locator('#Isc');
+        this.categoryDropdown = page.locator('#Cid');
+        this.includeSubcategoriesCheckbox = page.locator('#Isc');
 
-        this.priceFrom = page.locator('#Pf');
-        this.priceTo = page.locator('#Pt');
+        this.priceFromInput = page.locator('#Pf');
+        this.priceToInput = page.locator('#Pt');
 
-        this.submit = page.locator('.search-button[type="submit"]');
+        this.submitButton = page.locator('.search-button[type="submit"]');
 
         this.grid = new ProductGrid(page, page.locator('.product-grid .item-box'));
 
@@ -51,7 +51,7 @@ export class SearchPage extends BasePage {
     }
 
     async search(opts: SearchOptions) {
-        await this.keyword.fill(opts.keyword);
+        await this.keywordInput.fill(opts.keyword);
 
         const needsAdvanced =
             opts.advanced === true ||
@@ -60,22 +60,22 @@ export class SearchPage extends BasePage {
             opts.price !== undefined;
 
         if (needsAdvanced) {
-            await this.advanced.check();
+            await this.advancedCheckbox.check();
         }
 
         if (opts.categoryLabel) {
-            await this.category.selectOption({ label: opts.categoryLabel });
+            await this.categoryDropdown.selectOption({ label: opts.categoryLabel });
         }
 
         if (opts.includeSubcategories !== undefined) {
-            await this.setCheckbox(this.includeSubcategories, opts.includeSubcategories);
+            await this.setCheckbox(this.includeSubcategoriesCheckbox, opts.includeSubcategories);
         }
 
         if (opts.price) {
             const { from, to } = opts.price;
 
-            if (from !== undefined) await this.priceFrom.fill(from.toFixed(2));
-            if (to !== undefined) await this.priceTo.fill(to.toFixed(2));
+            if (from !== undefined) await this.priceFromInput.fill(from.toFixed(2));
+            if (to !== undefined) await this.priceToInput.fill(to.toFixed(2));
         }
 
 
@@ -87,7 +87,7 @@ export class SearchPage extends BasePage {
 
         await Promise.all([
             this.page.waitForResponse(predicate),
-            this.submit.click(),
+            this.submitButton.click(),
         ]);
     }
 

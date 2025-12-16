@@ -3,26 +3,26 @@ import { BasePage } from './BasePage';
 import { Credentials } from '../types/registration'
 
 export class LoginPage extends BasePage {
-    readonly email: Locator;
-    readonly password: Locator;
-    readonly rememberMe: Locator;
-    readonly submit: Locator;
+    readonly emailInput: Locator;
+    readonly passwordInput: Locator;
+    readonly rememberMeCheckbox: Locator;
+    readonly submitButton: Locator;
 
     constructor(page: Page) {
         super(page, '/login');
 
-        this.email = page.locator('#Email');
-        this.password = page.locator('#Password');
-        this.rememberMe = page.locator('#RememberMe');
-        this.submit = page.locator('input.button-1.login-button[type="submit"]');
+        this.emailInput = page.locator('#Email');
+        this.passwordInput = page.locator('#Password');
+        this.rememberMeCheckbox = page.locator('#RememberMe');
+        this.submitButton = page.locator('input.button-1.login-button[type="submit"]');
     }
 
     async login(creds: Credentials, opts?: { rememberMe?: boolean }) {
-        await this.email.fill(creds.email);
-        await this.password.fill(creds.password);
+        await this.emailInput.fill(creds.email);
+        await this.passwordInput.fill(creds.password);
 
         if (opts?.rememberMe) {
-            await this.rememberMe.check();
+            await this.rememberMeCheckbox.check();
         }
 
 
@@ -32,7 +32,7 @@ export class LoginPage extends BasePage {
             r.status() === 302;
 
         await Promise.all([
-            this.submit.click(),
+            this.submitButton.click(),
             this.page.waitForResponse(predicate)
         ])
 

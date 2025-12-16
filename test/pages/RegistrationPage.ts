@@ -4,15 +4,15 @@ import { Gender, RegisterData } from '../types/registration';
 
 
 export class RegistrationPage extends BasePage {
-    readonly genderMale: Locator;
-    readonly genderFemale: Locator;
+    readonly genderMaleRadio: Locator;
+    readonly genderFemaleRadio: Locator;
 
-    readonly firstName: Locator;
-    readonly lastName: Locator;
-    readonly email: Locator;
+    readonly firstNameInput: Locator;
+    readonly lastNameInput: Locator;
+    readonly emailInput: Locator;
 
-    readonly password: Locator;
-    readonly confirmPassword: Locator;
+    readonly passwordInput: Locator;
+    readonly confirmPasswordInput: Locator;
 
     readonly registerButton: Locator;
 
@@ -21,15 +21,15 @@ export class RegistrationPage extends BasePage {
     constructor(page: Page) {
         super(page, '/register');
 
-        this.genderMale = page.locator('#gender-male');
-        this.genderFemale = page.locator('#gender-female');
+        this.genderMaleRadio = page.locator('#gender-male');
+        this.genderFemaleRadio = page.locator('#gender-female');
 
-        this.firstName = page.locator('#FirstName');
-        this.lastName = page.locator('#LastName');
-        this.email = page.locator('#Email');
+        this.firstNameInput = page.locator('#FirstName');
+        this.lastNameInput = page.locator('#LastName');
+        this.emailInput = page.locator('#Email');
 
-        this.password = page.locator('#Password');
-        this.confirmPassword = page.locator('#ConfirmPassword');
+        this.passwordInput = page.locator('#Password');
+        this.confirmPasswordInput = page.locator('#ConfirmPassword');
 
         this.registerButton = page.locator('#register-button');
 
@@ -39,12 +39,12 @@ export class RegistrationPage extends BasePage {
     async fillForm(data: RegisterData) {
         await this.selectGender(data.gender ?? Gender.Male);
 
-        await this.firstName.fill(data.firstName);
-        await this.lastName.fill(data.lastName);
-        await this.email.fill(data.email);
+        await this.firstNameInput.fill(data.firstName);
+        await this.lastNameInput.fill(data.lastName);
+        await this.emailInput.fill(data.email);
 
-        await this.password.fill(data.password);
-        await this.confirmPassword.fill(
+        await this.passwordInput.fill(data.password);
+        await this.confirmPasswordInput.fill(
             data.confirmPassword ?? data.password
         );
     }
@@ -60,9 +60,9 @@ export class RegistrationPage extends BasePage {
 
     private async selectGender(gender: Gender) {
         if (gender === Gender.Male) {
-            await this.genderMale.check();
+            await this.genderMaleRadio.check();
         } else {
-            await this.genderFemale.check();
+            await this.genderFemaleRadio.check();
         }
     }
 }
